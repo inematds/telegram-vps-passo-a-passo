@@ -27,6 +27,36 @@ simples o que muda, rode o teste com o Telegram falso e me mostre a saída compa
 Não ligue nada no systemd nem use meu token real antes de eu dizer sim.
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa ter uma VPS Linux e uma assinatura Pro ou Max do Claude: confira os preços nos sites oficiais. O bot não usa chave de API paga: cada pedido gasta o limite do seu plano.
+
+- **🧠 IA:** O Claude Code lê a pasta de trabalho, responde ao seu pedido e propõe os comandos. Cada pedido gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O bot em Python confere quem fala, valida os comandos, espera o seu "sim", executa e anota tudo. O Telegram falso dos testes também roda sem IA.
+- **🔌 Serviço externo:** API de bots do Telegram, para receber e enviar as mensagens. É grátis para este uso.
+
+## O que vem no kit
+
+Este kit serve para você montar na sua VPS um bot de Telegram que leva seus pedidos ao Claude Code e só muda arquivos depois do seu "sim". Para isso, você recebe:
+
+**O bot e as travas**
+
+- **[Bot final completo](etapas/09-systemd-e-testes/bot.py)**: recebe seu pedido no Telegram, chama o Claude Code pela sua assinatura e devolve a resposta no chat.
+- **[Trava de dono](etapas/04-donos/bot.py)**: responde só a quem está na sua lista de donos; com a lista vazia, recusa todo mundo.
+- **[IA só de leitura](etapas/05-leitura/bot.py)**: deixa a IA ler arquivos só na pasta de trabalho; fora dela, ela vê espaço em disco e nomes de pastas.
+- **[Conferência da proposta](etapas/06-proposta-e-validador/bot.py)**: confere os comandos que a IA propõe, recusa os que saem da pasta de trabalho e pergunta se você confirma.
+- **[Execução depois do "sim"](etapas/07-sim-e-execucao/bot.py)**: roda os comandos mostrados só depois do seu "sim", que vale por 10 minutos, e conta o resultado.
+- **[Registro do que aconteceu](etapas/08-auditoria/bot.py)**: anota em um arquivo, com data e hora, pedidos, propostas, aprovações, recusas e resultados.
+
+**O que vem junto**
+
+- **[Passo a passo em 9 etapas](PASSO-A-PASSO.md)**: explica cada etapa com o código, o comando e a saída esperada; tem versão em português, inglês e espanhol.
+- **[Código pronto de cada etapa](etapas)**: traz o bot completo da etapa 2 à 9, para você comparar com o seu ou usar direto.
+- **[Telegram falso](ferramentas/telegram_falso.py)**: imita o Telegram na própria máquina, para você conversar com o bot sem criar um bot real.
+- **[Testes das travas](etapas/09-systemd-e-testes/testes/testar_travas.py)**: tenta furar as travas numa pasta temporária e mostra o que passou ou falhou; faz 8 chamadas curtas ao Claude.
+- **[Serviço para deixar ligado](etapas/09-systemd-e-testes/systemd/telegram-vps-remoto.service)**: mantém o bot rodando em segundo plano no Linux e o religa se ele cair por erro.
+- **[Relatos de validação](validacao)**: mostra como uma IA seguiu o material do zero em 4 rodadas, onde travou e o que mudou no texto.
+
 ---
 
 ## O processo, do início ao fim

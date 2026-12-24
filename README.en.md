@@ -27,6 +27,36 @@ language what changes, run the test with the fake Telegram server, and show me t
 the expected output. Don't connect anything to systemd or use my real token until I say yes.
 ```
 
+## How much it costs
+
+The guide and the kit are free. You need a Linux VPS and a Claude Pro or Max subscription: check the prices on the official websites. The bot doesn't use a paid API key: every request counts against your plan's limit.
+
+- **🧠 AI:** Claude Code reads the working folder, answers your request, and proposes the commands. Every request counts against your plan's limit.
+- **⚙️ Software, no AI:** The Python bot checks who's talking, validates the commands, waits for your "yes," runs them, and logs everything. The fake Telegram used for testing also runs without AI.
+- **🔌 External service:** Telegram Bot API, for receiving and sending messages. It's free for this use.
+
+## What’s in the kit
+
+This kit helps you build a Telegram bot on your own VPS that passes your requests to Claude Code and only changes files after your "yes." Here’s what you get:
+
+**The bot and the safeguards**
+
+- **[Complete final bot](etapas/09-systemd-e-testes/bot.py)**: receives your request on Telegram, calls Claude Code through your subscription, and sends the answer back in the chat.
+- **[Owner lock](etapas/04-donos/bot.py)**: responds only to people on your owner list; with an empty list, it refuses everyone.
+- **[Read-only AI](etapas/05-leitura/bot.py)**: lets the AI read files only in the working folder; outside it, the AI sees disk space and folder names.
+- **[Proposal check](etapas/06-proposta-e-validador/bot.py)**: checks the commands the AI proposes, rejects the ones that leave the working folder, and asks you to confirm.
+- **[Execution after your "yes"](etapas/07-sim-e-execucao/bot.py)**: runs the commands shown only after your "yes," which is valid for 10 minutes, and reports the result.
+- **[Log of what happened](etapas/08-auditoria/bot.py)**: records requests, proposals, approvals, rejections, and results in a file, with date and time.
+
+**What's included**
+
+- **[Step-by-step guide in 9 steps](PASSO-A-PASSO.en.md)**: explains each step with the code, the command, and the expected output; available in Portuguese, English, and Spanish.
+- **[Ready-made code for each step](etapas)**: includes the complete bot from step 2 through step 9, so you can compare it with yours or use it as is.
+- **[Fake Telegram](ferramentas/telegram_falso.py)**: imitates Telegram on your own machine, so you can talk to the bot without creating a real one.
+- **[Safeguard tests](etapas/09-systemd-e-testes/testes/testar_travas.py)**: tries to break through the safeguards in a temporary folder and shows what passed or failed; makes 8 short calls to Claude.
+- **[Service to keep it running](etapas/09-systemd-e-testes/systemd/telegram-vps-remoto.service)**: keeps the bot running in the background on Linux and restarts it if it crashes.
+- **[Validation reports](validacao)**: shows how an AI followed the material from scratch over 4 rounds, where it got stuck, and what changed in the text.
+
 ---
 
 ## The process, start to finish

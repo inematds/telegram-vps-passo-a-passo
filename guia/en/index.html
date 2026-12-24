@@ -114,7 +114,7 @@
   .faq p{color:var(--mut);margin:.6em 0 0}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px 6px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -155,7 +155,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">In brief</span>
+  <span class="kicker chip">What this kit is for</span>
   <p>This step-by-step guide shows you how to build a Telegram bot on your own VPS that passes your requests to Claude Code through your subscription. It’s for anyone with a server who wants to manage it from their phone without giving AI the keys to the house: only you can talk to the bot, the AI can only read, and every change waits for your “yes.” There are 9 steps, each with the command, expected output, and a fake Telegram to test with. You need a Linux VPS with Python 3, Claude Code logged in through your subscription, and a Telegram account. Tested on Ubuntu 24.04.</p>
   <figure><img src="../assets/banner-grade-en.jpg" alt="The bot's six safeguards: only you can talk to it, the AI can only read and propose, you say yes, everything is logged, and it runs 24/7" loading="lazy"></figure>
 </div></section>
@@ -1566,6 +1566,59 @@ journalctl --user -u telegram-vps-remoto -n 3 --no-pager</pre>
     <div class="card"><div class="big">4</div><h3>rounds by a fresh agent, from scratch</h3><p>A fresh Claude Code (Sonnet) that had never seen the project built the bot from scratch with the fake Telegram. In round 1 it found a line order that broke step 6; the text was fixed. Rounds 3 and 4 used only this page: all 9 steps passed with TUDO OK (back then the suite had 39 and 40 tests; today it has 52).</p></div>
     <div class="card"><div class="big">1</div><h3>real loophole found and closed</h3><p>The original bot inherited Claude Code’s personal permissions. On a machine where <code>rm</code> was allowed, “delete the logs folder” deleted it. With the step 5 fix, the same request changes nothing.</p></div>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">How much it costs</span>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. You need a Linux VPS and a Claude Pro or Max subscription: check the prices on the official websites. The bot doesn't use a paid API key: every request counts against your plan's limit.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Claude Code reads the working folder, answers your request, and proposes the commands. Every request counts against your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The Python bot checks who's talking, validates the commands, waits for your "yes," runs them, and logs everything. The fake Telegram used for testing also runs without AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>Telegram Bot API, for receiving and sending messages. It's free for this use.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Check that Claude Code responds on the VPS</td><td data-l="Who does it">🧠 Claude Code</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>--model</code></td></tr>
+<tr><td data-l="Step">Build the bot with help from AI (optional)</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Receive and send messages on Telegram</td><td data-l="Who does it">🔌 Telegram API</td><td data-l="What it uses">free</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Read the request, answer, and propose commands</td><td data-l="Who does it">🧠 Claude Code, called by the bot</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>MODELO</code></td></tr>
+<tr><td data-l="Step">Check that the proposed commands are allowed</td><td data-l="Who does it">⚙️ Python bot</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Answer "yes" or "no" to the change</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Run what you approved and write it to the log</td><td data-l="Who does it">⚙️ Python bot</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Run the safeguards test (8 short calls to the AI)</td><td data-l="Who does it">🧠 Claude Code, called by the test</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model"><code>MODELO</code></td></tr>
+</table></div>
+<p class="cu-n">To change the bot's model, set <code>MODELO</code> in the <code>.env</code> file and restart the bot; many requests or long tasks use up more of your plan's limit.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">What’s in the kit</span>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you build a Telegram bot on your own VPS that passes your requests to Claude Code and only changes files after your "yes." You get everything in the list below. The kit is open and free and runs on your VPS; the server and the Claude subscription are on you.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The bot and the safeguards</h3>
+<ul class="lista sim">
+<li><div><strong>Complete final bot</strong><span>receives your request on Telegram, calls Claude Code through your subscription, and sends the answer back in the chat.</span></div></li>
+<li><div><strong>Owner lock</strong><span>responds only to people on your owner list; with an empty list, it refuses everyone.</span></div></li>
+<li><div><strong>Read-only AI</strong><span>lets the AI read files only in the working folder; outside it, the AI sees disk space and folder names.</span></div></li>
+<li><div><strong>Proposal check</strong><span>checks the commands the AI proposes, rejects the ones that leave the working folder, and asks you to confirm.</span></div></li>
+<li><div><strong>Execution after your "yes"</strong><span>runs the commands shown only after your "yes," which is valid for 10 minutes, and reports the result.</span></div></li>
+<li><div><strong>Log of what happened</strong><span>records requests, proposals, approvals, rejections, and results in a file, with date and time.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What's included</h3>
+<ul class="lista sim">
+<li><div><strong>Step-by-step guide in 9 steps</strong><span>explains each step with the code, the command, and the expected output; available in Portuguese, English, and Spanish.</span></div></li>
+<li><div><strong>Ready-made code for each step</strong><span>includes the complete bot from step 2 through step 9, so you can compare it with yours or use it as is.</span></div></li>
+<li><div><strong>Fake Telegram</strong><span>imitates Telegram on your own machine, so you can talk to the bot without creating a real one.</span></div></li>
+<li><div><strong>Safeguard tests</strong><span>tries to break through the safeguards in a temporary folder and shows what passed or failed; makes 8 short calls to Claude.</span></div></li>
+<li><div><strong>Service to keep it running</strong><span>keeps the bot running in the background on Linux and restarts it if it crashes.</span></div></li>
+<li><div><strong>Validation reports</strong><span>shows how an AI followed the material from scratch over 4 rounds, where it got stuck, and what changed in the text.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="faq" class="faq"><div class="wrap">
